@@ -16,9 +16,10 @@ public class ChangeRequest extends SupportRequest{
                          LocalDateTime slaDeadline,
                          Long customerID,
                          Long agentId,
+                         String priority,
                          String changeType,
                          String changedFrom) {
-        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId, priority);
         this.changeType = changeType;
         this.changedFrom = changedFrom;
     }

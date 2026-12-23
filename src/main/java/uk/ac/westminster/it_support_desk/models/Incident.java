@@ -15,10 +15,11 @@ public class Incident extends SupportRequest{
                     LocalDateTime slaDeadline,
                     Long customerID,
                     Long agentId,
+                    String priority,
                     String affectedSystem,
                     int noOfAffectedUsers,
                     String impactType) {
-        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId, priority);
         this.affectedSystem = affectedSystem;
         this.noOfAffectedUsers = noOfAffectedUsers;
         this.impactType = impactType;

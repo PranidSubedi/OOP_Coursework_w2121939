@@ -1,6 +1,8 @@
 package uk.ac.westminster.it_support_desk.models;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class SupportRequest {
 
@@ -11,6 +13,7 @@ public abstract class SupportRequest {
     private LocalDateTime slaDeadline;
     private Long customerID;
     private Long agentId;
+    private String priority;
 
     public SupportRequest(Long supportRequestId,
                           boolean openStatus,
@@ -18,7 +21,8 @@ public abstract class SupportRequest {
                           String description,
                           LocalDateTime slaDeadline,
                           Long customerID,
-                          Long agentId) {
+                          Long agentId,
+                          String priority) {
         this.supportRequestId = supportRequestId;
         this.openStatus = openStatus;
         this.title = title;
@@ -26,6 +30,7 @@ public abstract class SupportRequest {
         this.slaDeadline = slaDeadline;
         this.customerID = customerID;
         this.agentId = agentId;
+        this.priority = priority;
     }
 
     public SupportRequest() {}
@@ -84,5 +89,13 @@ public abstract class SupportRequest {
 
     public void setAgentId(Long agentId) {
         this.agentId = agentId;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
     }
 }

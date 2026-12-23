@@ -15,8 +15,9 @@ public class ServiceRequest extends SupportRequest{
                           LocalDateTime slaDeadline,
                           Long customerID,
                           Long agentId,
+                          String priority,
                           String serviceType) {
-        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId, priority);
         this.serviceType = serviceType;
     }
 

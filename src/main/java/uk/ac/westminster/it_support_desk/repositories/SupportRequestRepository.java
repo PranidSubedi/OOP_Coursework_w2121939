@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public interface SupportRequestRepository {
     List<SupportRequest> findAllSupportRequests();
+    List<SupportRequest> findAllOpenSupportRequests();
     Optional<SupportRequest> findSupportRequestById(Long id);
     SupportRequest saveSupportRequest (SupportRequest supportRequest);
     void deleteSupportRequest(Long id);
