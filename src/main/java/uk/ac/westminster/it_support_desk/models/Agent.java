@@ -1,32 +1,32 @@
 package uk.ac.westminster.it_support_desk.models;
 
 public class Agent {
-    private long id;
-    private String name;
+    private long agentId;
+    private String agentName;
     private String email;
 
-    public Agent(long id, String name, String email) {
-        this.id = id;
-        this.name = name;
+    public Agent(long agentId, String agentName, String email) {
+        this.agentId = agentId;
+        this.agentName = agentName;
         this.email = email;
     }
 
     public Agent() {}
 
-    public long getId() {
-        return id;
+    public long getAgentId() {
+        return agentId;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setAgentId(long agentId) {
+        this.agentId = agentId;
     }
 
-    public String getName() {
-        return name;
+    public String getAgentName() {
+        return agentName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setAgentName(String agentName) {
+        this.agentName = agentName;
     }
 
     public String getEmail() {

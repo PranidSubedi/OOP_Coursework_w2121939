@@ -1,16 +1,34 @@
 package uk.ac.westminster.it_support_desk.models;
 
+import java.time.LocalDateTime;
+
 public abstract class SupportRequest {
 
     private Long supportRequestId;
     private boolean openStatus;
+    private String title;
+    private String description;
+    private LocalDateTime slaDeadline;
+    private Long customerID;
+    private Long agentId;
 
-    public SupportRequest() {}
-
-    public SupportRequest(Long supportRequestId, boolean openStatus) {
+    public SupportRequest(Long supportRequestId,
+                          boolean openStatus,
+                          String title,
+                          String description,
+                          LocalDateTime slaDeadline,
+                          Long customerID,
+                          Long agentId) {
         this.supportRequestId = supportRequestId;
         this.openStatus = openStatus;
+        this.title = title;
+        this.description = description;
+        this.slaDeadline = slaDeadline;
+        this.customerID = customerID;
+        this.agentId = agentId;
     }
+
+    public SupportRequest() {}
 
     public Long getSupportRequestId() {
         return supportRequestId;
@@ -26,5 +44,45 @@ public abstract class SupportRequest {
 
     public void setOpenStatus(boolean openStatus) {
         this.openStatus = openStatus;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDateTime getSlaDeadline() {
+        return slaDeadline;
+    }
+
+    public void setSlaDeadline(LocalDateTime slaDeadline) {
+        this.slaDeadline = slaDeadline;
+    }
+
+    public Long getCustomerID() {
+        return customerID;
+    }
+
+    public void setCustomerID(Long customerID) {
+        this.customerID = customerID;
+    }
+
+    public Long getAgentId() {
+        return agentId;
+    }
+
+    public void setAgentId(Long agentId) {
+        this.agentId = agentId;
     }
 }

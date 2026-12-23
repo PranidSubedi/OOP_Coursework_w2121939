@@ -1,13 +1,22 @@
 package uk.ac.westminster.it_support_desk.models;
 
+import java.time.LocalDateTime;
+
 public class ServiceRequest extends SupportRequest{
 
     private String serviceType;
 
     public ServiceRequest() {}
 
-    public ServiceRequest(Long supportRequestId, boolean openStatus, String serviceType) {
-        super(supportRequestId, openStatus);
+    public ServiceRequest(Long supportRequestId,
+                          boolean openStatus,
+                          String title,
+                          String description,
+                          LocalDateTime slaDeadline,
+                          Long customerID,
+                          Long agentId,
+                          String serviceType) {
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
         this.serviceType = serviceType;
     }
 

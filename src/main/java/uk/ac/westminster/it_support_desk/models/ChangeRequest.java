@@ -1,5 +1,7 @@
 package uk.ac.westminster.it_support_desk.models;
 
+import java.time.LocalDateTime;
+
 public class ChangeRequest extends SupportRequest{
 
     private String changeType;
@@ -7,8 +9,16 @@ public class ChangeRequest extends SupportRequest{
 
     public ChangeRequest() {}
 
-    public ChangeRequest(Long supportRequestId, boolean openStatus, String changeType, String changedFrom) {
-        super(supportRequestId, openStatus);
+    public ChangeRequest(Long supportRequestId,
+                         boolean openStatus,
+                         String title,
+                         String description,
+                         LocalDateTime slaDeadline,
+                         Long customerID,
+                         Long agentId,
+                         String changeType,
+                         String changedFrom) {
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
         this.changeType = changeType;
         this.changedFrom = changedFrom;
     }

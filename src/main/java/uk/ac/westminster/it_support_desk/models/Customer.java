@@ -2,39 +2,39 @@ package uk.ac.westminster.it_support_desk.models;
 
 public class Customer {
 
-    private Long id;
-    private String name;
-    private String email;
+    private Long customerId;
+    private String customerName;
+    private String customerEmail;
 
-    public Customer(Long id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
+    public Customer(String customerEmail, String customerName, Long customerId) {
+        this.customerEmail = customerEmail;
+        this.customerName = customerName;
+        this.customerId = customerId;
     }
 
     public Customer() {}
 
-    public Long getId() {
-        return id;
+    public Long getCustomerId() {
+        return customerId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
     }
 
-    public String getName() {
-        return name;
+    public String getCustomerName() {
+        return customerName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
-    public String getEmail() {
-        return email;
+    public String getCustomerEmail() {
+        return customerEmail;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
     }
 }

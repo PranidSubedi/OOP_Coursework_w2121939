@@ -1,21 +1,52 @@
 package uk.ac.westminster.it_support_desk.models;
 
+import java.time.LocalDateTime;
+
 public class Incident extends SupportRequest{
 
-    private String description;
+    private String affectedSystem;
+    private int noOfAffectedUsers;
+    private String impactType;
+
+    public Incident(Long supportRequestId,
+                    boolean openStatus,
+                    String title,
+                    String description,
+                    LocalDateTime slaDeadline,
+                    Long customerID,
+                    Long agentId,
+                    String affectedSystem,
+                    int noOfAffectedUsers,
+                    String impactType) {
+        super(supportRequestId, openStatus, title, description, slaDeadline, customerID, agentId);
+        this.affectedSystem = affectedSystem;
+        this.noOfAffectedUsers = noOfAffectedUsers;
+        this.impactType = impactType;
+    }
 
     public Incident() {}
 
-    public Incident(Long supportRequestId, boolean openStatus, String description) {
-        super(supportRequestId, openStatus);
-        this.description = description;
+    public String getAffectedSystem() {
+        return affectedSystem;
     }
 
-    public String getDescription() {
-        return description;
+    public void setAffectedSystem(String affectedSystem) {
+        this.affectedSystem = affectedSystem;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public int getNoOfAffectedUsers() {
+        return noOfAffectedUsers;
+    }
+
+    public void setNoOfAffectedUsers(int noOfAffectedUsers) {
+        this.noOfAffectedUsers = noOfAffectedUsers;
+    }
+
+    public String getImpactType() {
+        return impactType;
+    }
+
+    public void setImpactType(String impactType) {
+        this.impactType = impactType;
     }
 }
