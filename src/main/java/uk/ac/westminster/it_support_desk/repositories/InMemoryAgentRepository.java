@@ -10,11 +10,11 @@ public class InMemoryAgentRepository implements AgentRepository {
     private long nextId = 1L;
 
     public InMemoryAgentRepository() {
-        save(new Agent(null, "James Wilson", "james.wilson@company.com", true));
-        save(new Agent(null, "Sarah Thompson", "sarah.thompson@company.com", true));
-        save(new Agent(null, "David Brown", "david.brown@company.com", false));
-        save(new Agent(null, "Emily Davis", "emily.davis@company.com", true));
-        save(new Agent(null, "Michael Taylor", "michael.taylor@company.com", false));
+        save(new Agent(null, "Ramesh", "ramesh@company.com", true));
+        save(new Agent(null, "Suresh", "suresh@company.com", true));
+        save(new Agent(null, "Mahesh", "mahesh@company.com", false));
+        save(new Agent(null, "Naresh", "naresh@company.com", true));
+        save(new Agent(null, "Vinod", "vinod@company.com", false));
 
     }
 

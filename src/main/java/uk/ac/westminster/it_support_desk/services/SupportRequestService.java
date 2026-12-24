@@ -23,6 +23,7 @@ public class SupportRequestService {
     }
 
     //Business Logic 1: Closed Request cannot be changed or reassigned
+    //Business Logic 2: Unavailable agent cannot be assigned
     public List<SupportRequest> getAllRequests() {
         return supportRequestRepository.findAll();
     }
@@ -32,7 +33,7 @@ public class SupportRequestService {
     }
 
     public SupportRequest getRequestById(Long id) {
-        if (id > 0) {
+        if (id != null && id > 0) {
             return supportRequestRepository.findById(id)
                     .orElseThrow(() -> new RequestNotFoundException(id));
         } else {
@@ -58,7 +59,7 @@ public class SupportRequestService {
     }
 
     public void deleteSupportRequest(Long id) {
-        if (id > 0) {
+        if (id != null && id > 0) {
             getRequestById(id); // If it doesn't exist, throws error.
             supportRequestRepository.delete(id);
         } else {
