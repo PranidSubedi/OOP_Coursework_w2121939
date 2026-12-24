@@ -14,6 +14,7 @@ public abstract class SupportRequest {
     private Long customerID;
     private Long agentId;
     private String priority;
+    private List<Note> notes;
 
     public SupportRequest(Long supportRequestId,
                           boolean openStatus,
@@ -97,5 +98,13 @@ public abstract class SupportRequest {
 
     public void setPriority(String priority) {
         this.priority = priority;
+    }
+
+    public List<Note> getNotes() {
+        return notes;
+    }
+
+    public void setNotes(List<Note> notes) {
+        this.notes = notes;
     }
 }

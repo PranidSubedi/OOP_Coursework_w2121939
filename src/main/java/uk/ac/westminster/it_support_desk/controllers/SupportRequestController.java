@@ -7,9 +7,12 @@ import uk.ac.westminster.it_support_desk.models.Incident;
 import uk.ac.westminster.it_support_desk.models.ServiceRequest;
 import uk.ac.westminster.it_support_desk.models.SupportRequest;
 import uk.ac.westminster.it_support_desk.services.SupportRequestService;
+import io.swagger.v3.oas.annotations.Operation;
 
 import java.util.List;
 
+
+//Commit for this, you added two new exceptions and configured this controller.
 @RequestMapping("/requests")
 @RestController
 public class SupportRequestController {
@@ -20,38 +23,73 @@ public class SupportRequestController {
     public SupportRequestController(SupportRequestService supportRequestService) {
         this.supportRequestService = supportRequestService;
     }
-
+    @Operation (summary = "Retrieve all support requests")
     @GetMapping
     public List<SupportRequest> getRequests() {
         return (supportRequestService.getAllRequests());
     }
 
+    @Operation (summary = "Retrieve all open support requests")
     @GetMapping("/open")
     public List<SupportRequest> getOpenRequests() {
         return (supportRequestService.getAllOpenRequests());
     }
 
+    @Operation (summary = "Retrieve support request using its ID")
     @GetMapping("/{id}")
     public SupportRequest getRequestById(@PathVariable Long id) {
         return (supportRequestService.getRequestById(id));
     }
 
+    @Operation (summary = "Add an incident request")
     @ResponseStatus (HttpStatus.CREATED)
     @PostMapping ("/incident")
     public SupportRequest addIncident (@RequestBody Incident request){
         return (supportRequestService.addSupportRequest(request));
     }
 
+    @Operation (summary = "Add a service request ")
     @ResponseStatus (HttpStatus.CREATED)
     @PostMapping ("/service")
     public SupportRequest addServiceRequest (@RequestBody ServiceRequest request){
         return (supportRequestService.addSupportRequest(request));
     }
 
+    @Operation (summary = "Add a change request")
     @ResponseStatus (HttpStatus.CREATED)
     @PostMapping ("/change")
     public SupportRequest addChangeRequest (@RequestBody ChangeRequest request){
         return (supportRequestService.addSupportRequest(request));
     }
 
+    @Operation (summary = "Delete request using its ID")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public void deleteRequest (@PathVariable Long id){
+        supportRequestService.deleteSupportRequest(id);
+    }
+
+    @Operation (summary = "Search for requests using the title")
+    @GetMapping ("/search")
+    public List<SupportRequest> findByTitle (@RequestParam String title){
+        return supportRequestService.findByTitle(title);
+    }
+
+    @Operation (summary = "Update an incident")
+    @PutMapping ("/incident")
+    public SupportRequest updateIncident (@RequestBody Incident request){
+        return (supportRequestService.updateSupportRequest(request));
+    }
+
+    @Operation (summary = "Update a service request")
+    @PutMapping ("/service")
+    public SupportRequest updateServiceRequest (@RequestBody ServiceRequest request){
+        return (supportRequestService.updateSupportRequest(request));
+    }
+
+    @Operation (summary = "Update a change request")
+    @PutMapping ("/change")
+    public SupportRequest updateChangeRequest (@RequestBody ChangeRequest request){
+        return (supportRequestService.updateSupportRequest(request));
+    }
 }
