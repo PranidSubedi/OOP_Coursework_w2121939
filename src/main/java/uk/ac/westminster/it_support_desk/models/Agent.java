@@ -1,23 +1,25 @@
 package uk.ac.westminster.it_support_desk.models;
 
 public class Agent {
-    private long agentId;
+    private Long agentId;
     private String agentName;
     private String email;
+    private boolean availabilityStatus;
 
-    public Agent(long agentId, String agentName, String email) {
+    public Agent(Long agentId, String agentName, String email, boolean availabilityStatus) {
         this.agentId = agentId;
         this.agentName = agentName;
         this.email = email;
+        this.availabilityStatus = availabilityStatus;
     }
 
     public Agent() {}
 
-    public long getAgentId() {
+    public Long getAgentId() {
         return agentId;
     }
 
-    public void setAgentId(long agentId) {
+    public void setAgentId(Long agentId) {
         this.agentId = agentId;
     }
 
@@ -35,5 +37,13 @@ public class Agent {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public boolean isAvailabilityStatus() {
+        return availabilityStatus;
+    }
+
+    public void setAvailabilityStatus(boolean availabilityStatus) {
+        this.availabilityStatus = availabilityStatus;
     }
 }

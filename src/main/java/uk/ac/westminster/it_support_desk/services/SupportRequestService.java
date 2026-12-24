@@ -45,8 +45,11 @@ public class SupportRequestService {
         if (supportRequest == null ||
                 supportRequest.getTitle() == null ||
                 supportRequest.getTitle().isBlank() ||
-                supportRequest.getPriority() == null)
-        {
+                supportRequest.getPriority() == null ||
+                !( List.of("HIGH", "CRITICAL", "MEDIUM", "LOW")
+                        .contains(supportRequest.getPriority().toUpperCase()) ) ||
+                (supportRequest.getSupportRequestId() != null && //Done to make comparison of null and 0 not possible. Potential Null Pointer Exception.
+                        supportRequest.getSupportRequestId() <= 0)) {
             throw new InvalidInputException();
         }
         LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
@@ -56,7 +59,7 @@ public class SupportRequestService {
 
     public void deleteSupportRequest(Long id) {
         if (id > 0) {
-            getRequestById(id); //If it doesn't exist, throws error.
+            getRequestById(id); // If it doesn't exist, throws error.
             supportRequestRepository.delete(id);
         } else {
             throw new InvalidInputException();

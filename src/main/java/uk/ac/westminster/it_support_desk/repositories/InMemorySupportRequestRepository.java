@@ -95,7 +95,8 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
             nextId++;
         }
         //If there is duplicate id, old id will be replaced.
-        return supportRequestStore.put(supportRequest.getSupportRequestId(),supportRequest);
+        supportRequestStore.put(supportRequest.getSupportRequestId(),supportRequest);
+        return supportRequest;
     }
 
     @Override
