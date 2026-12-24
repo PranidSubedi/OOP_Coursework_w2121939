@@ -17,7 +17,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
 
     public InMemorySupportRequestRepository() {
 
-            saveSupportRequest(new Incident(
+            save(new Incident(
                     null, true,
                     "Cannot access company email",
                     "User cannot log in to their company email account.",
@@ -27,7 +27,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
                     "Email Server", 5, "Medium"
             ));
 
-            saveSupportRequest(new Incident(
+            save(new Incident(
                     null, true,
                     "Network connectivity issue",
                     "Several employees are experiencing network disconnections.",
@@ -37,7 +37,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
                     "Office Network", 15, "High"
             ));
 
-            saveSupportRequest(new ServiceRequest(
+            save(new ServiceRequest(
                     null, true,
                     "Software installation",
                     "Customer requires installation of Microsoft Office.",
@@ -47,7 +47,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
                     "Software Installation"
             ));
 
-            saveSupportRequest(new ServiceRequest(
+            save(new ServiceRequest(
                     null, true,
                     "New user account",
                     "A new employee requires access to company systems.",
@@ -57,7 +57,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
                     "User Account Creation"
             ));
 
-            saveSupportRequest(new ChangeRequest(
+            save(new ChangeRequest(
                     null, true,
                     "Operating system upgrade",
                     "Request to upgrade workstations to the latest supported operating system.",
@@ -70,26 +70,26 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
     }
 
     @Override
-    public List<SupportRequest> findAllSupportRequests() {
+    public List<SupportRequest> findAll() {
         return new ArrayList<>(supportRequestStore.values());
     }
 
     @Override
     public List<SupportRequest> findAllOpenSupportRequests() {
-        List<SupportRequest> allSupportRequests = findAllSupportRequests();
+        List<SupportRequest> allSupportRequests = findAll();
         return allSupportRequests.stream()
                 .filter((supportRequest)->(supportRequest.isOpenStatus()))
                 .toList();
     }
 
     @Override
-    public Optional<SupportRequest> findSupportRequestById(Long id) {
+    public Optional<SupportRequest> findById(Long id) {
         return Optional.ofNullable(supportRequestStore.get(id));
     }
 
 
     @Override
-    public SupportRequest saveSupportRequest(SupportRequest supportRequest) {
+    public SupportRequest save(SupportRequest supportRequest) {
         if (supportRequest.getSupportRequestId() == null){
             supportRequest.setSupportRequestId(nextId);
             nextId++;
@@ -99,7 +99,7 @@ public class InMemorySupportRequestRepository implements SupportRequestRepositor
     }
 
     @Override
-    public void deleteSupportRequest(Long id) {
+    public void delete(Long id) {
         supportRequestStore.remove(id);
     }
 }
