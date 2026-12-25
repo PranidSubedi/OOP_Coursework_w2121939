@@ -1,9 +1,11 @@
 package uk.ac.westminster.it_support_desk.repositories;
 
+import org.springframework.stereotype.Repository;
 import uk.ac.westminster.it_support_desk.models.Agent;
 
 import java.util.*;
 
+@Repository
 public class InMemoryAgentRepository implements AgentRepository {
 
     private final Map<Long, Agent> agentStore = new HashMap<>();

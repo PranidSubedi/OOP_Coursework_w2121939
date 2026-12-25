@@ -2,10 +2,8 @@ package uk.ac.westminster.it_support_desk.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import uk.ac.westminster.it_support_desk.models.ChangeRequest;
-import uk.ac.westminster.it_support_desk.models.Incident;
-import uk.ac.westminster.it_support_desk.models.ServiceRequest;
-import uk.ac.westminster.it_support_desk.models.SupportRequest;
+import org.springframework.web.service.annotation.GetExchange;
+import uk.ac.westminster.it_support_desk.models.*;
 import uk.ac.westminster.it_support_desk.services.SupportRequestService;
 import io.swagger.v3.oas.annotations.Operation;
 
@@ -91,5 +89,11 @@ public class SupportRequestController {
     @PutMapping ("/change")
     public SupportRequest updateChangeRequest (@RequestBody ChangeRequest request){
         return (supportRequestService.updateSupportRequest(request));
+    }
+
+    @Operation (summary = "Get all the noted associated with the request of any given id")
+    @GetMapping("/notes/{id}")
+    public List<Note> getNotes (@PathVariable Long id){
+        return supportRequestService.getNotesOfSpecificRequest(id);
     }
 }

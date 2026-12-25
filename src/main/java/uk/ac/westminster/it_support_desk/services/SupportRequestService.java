@@ -6,6 +6,7 @@ import uk.ac.westminster.it_support_desk.exceptions.InvalidInputException;
 import uk.ac.westminster.it_support_desk.exceptions.RequestNotFoundException;
 import uk.ac.westminster.it_support_desk.exceptions.UnavailableAgentException;
 import uk.ac.westminster.it_support_desk.models.Agent;
+import uk.ac.westminster.it_support_desk.models.Note;
 import uk.ac.westminster.it_support_desk.models.SupportRequest;
 import uk.ac.westminster.it_support_desk.repositories.SupportRequestRepository;
 import uk.ac.westminster.it_support_desk.services.SLA_VariantRule.SLARule;
@@ -97,21 +98,39 @@ public class SupportRequestService {
                         supportRequest.getSupportRequestId() <= 0)) {
             throw new InvalidInputException();
         }
+        //Checking if the request is open or not
         SupportRequest existingRequest =
                 getRequestById(supportRequest.getSupportRequestId());
         if (!existingRequest.isOpenStatus()) {
             throw new CannotAlterClosedRequestException();
         }
+
+        //Checking if the agent mentioned is available or not
         List<Agent> availableAgents = agentService.getAllAvailableAgents();
         List<Long> idsOfAvailableAgents = availableAgents.stream().map((agent) -> (agent.getAgentId())).toList();
         if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
-            supportRequest.setSlaDeadline(existingRequest.getSlaDeadline());
             supportRequest.setSupportRequestId(existingRequest.getSupportRequestId());
+
+            if (supportRequest.getPriority().equals(existingRequest.getPriority())) {
+            //Not allowing to alter deadline just for a simple update
+                supportRequest.setSlaDeadline(existingRequest.getSlaDeadline());
+            }
+            else {
+            //If priority is changed then deadline should be recalculated.
+                LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
+                supportRequest.setSlaDeadline(deadline);
+            }
+
             return supportRequestRepository.save(supportRequest);
         }
         else {
             throw new UnavailableAgentException(supportRequest.getAgentId());
         }
+    }
+
+    public List<Note> getNotesOfSpecificRequest (Long id){
+        SupportRequest specificRequest = getRequestById(id);
+        return specificRequest.getNotes();
     }
 }
 

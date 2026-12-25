@@ -14,7 +14,7 @@ public abstract class SupportRequest {
     private Long customerID;
     private Long agentId;
     private String priority;
-    private List<Note> notes;
+    private List<Note> notes = new ArrayList<>();
 
     public SupportRequest(Long supportRequestId,
                           boolean openStatus,
@@ -104,7 +104,9 @@ public abstract class SupportRequest {
         return notes;
     }
 
-    public void setNotes(List<Note> notes) {
-        this.notes = notes;
+    public void addNotes(Note note) {
+        notes.add(note);
     }
+
+
 }
