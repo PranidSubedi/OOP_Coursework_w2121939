@@ -75,19 +75,19 @@ public class SupportRequestController {
         return supportRequestService.findByTitle(title);
     }
 
-    @Operation (summary = "Update an incident")
+    @Operation (summary = "Update an existing incident")
     @PutMapping ("/incident")
     public SupportRequest updateIncident (@RequestBody Incident request){
         return (supportRequestService.updateSupportRequest(request));
     }
 
-    @Operation (summary = "Update a service request")
+    @Operation (summary = "Update an existing service request")
     @PutMapping ("/service")
     public SupportRequest updateServiceRequest (@RequestBody ServiceRequest request){
         return (supportRequestService.updateSupportRequest(request));
     }
 
-    @Operation (summary = "Update a change request")
+    @Operation (summary = "Update an existing change request")
     @PutMapping ("/change")
     public SupportRequest updateChangeRequest (@RequestBody ChangeRequest request){
         return (supportRequestService.updateSupportRequest(request));

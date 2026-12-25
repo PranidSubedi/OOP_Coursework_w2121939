@@ -35,4 +35,11 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(ex.getMessage(), 404));
     }
+
+    @ExceptionHandler(UnavailableAgentException.class)
+    public ResponseEntity<ErrorResponse> handleUnavailableAgent (UnavailableAgentException ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(ex.getMessage(), 409));
+    }
 }

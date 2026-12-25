@@ -4,6 +4,8 @@ import org.springframework.stereotype.Service;
 import uk.ac.westminster.it_support_desk.exceptions.CannotAlterClosedRequestException;
 import uk.ac.westminster.it_support_desk.exceptions.InvalidInputException;
 import uk.ac.westminster.it_support_desk.exceptions.RequestNotFoundException;
+import uk.ac.westminster.it_support_desk.exceptions.UnavailableAgentException;
+import uk.ac.westminster.it_support_desk.models.Agent;
 import uk.ac.westminster.it_support_desk.models.SupportRequest;
 import uk.ac.westminster.it_support_desk.repositories.SupportRequestRepository;
 import uk.ac.westminster.it_support_desk.services.SLA_VariantRule.SLARule;
@@ -15,11 +17,14 @@ import java.util.List;
 public class SupportRequestService {
     private final SupportRequestRepository supportRequestRepository;
     private final SLARule slaRule;
+    private final AgentService agentService;
 
     public SupportRequestService(SupportRequestRepository supportRequestRepository,
-                                 SLARule slaRule) {
+                                 SLARule slaRule,
+                                 AgentService agentService) {
         this.supportRequestRepository = supportRequestRepository;
         this.slaRule = slaRule;
+        this.agentService = agentService;
     }
 
     //Business Logic 1: Closed Request cannot be changed or reassigned
@@ -47,15 +52,22 @@ public class SupportRequestService {
                 supportRequest.getTitle() == null ||
                 supportRequest.getTitle().isBlank() ||
                 supportRequest.getPriority() == null ||
-                !( List.of("HIGH", "CRITICAL", "MEDIUM", "LOW")
-                        .contains(supportRequest.getPriority().toUpperCase()) ) ||
+                !(List.of("HIGH", "CRITICAL", "MEDIUM", "LOW")
+                        .contains(supportRequest.getPriority().toUpperCase())) ||
                 (supportRequest.getSupportRequestId() != null && //Done to make comparison of null and 0 not possible. Potential Null Pointer Exception.
                         supportRequest.getSupportRequestId() <= 0)) {
             throw new InvalidInputException();
         }
-        LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
-        supportRequest.setSlaDeadline(deadline);
-        return supportRequestRepository.save(supportRequest);
+        List<Agent> availableAgents = agentService.getAllAvailableAgents();
+        List<Long> idsOfAvailableAgents = availableAgents.stream().map((agent) -> (agent.getAgentId())).toList();
+        if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
+            LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
+            supportRequest.setSlaDeadline(deadline);
+            return supportRequestRepository.save(supportRequest);
+        }
+        else {
+            throw new UnavailableAgentException(supportRequest.getAgentId());
+        }
     }
 
     public void deleteSupportRequest(Long id) {
@@ -75,14 +87,31 @@ public class SupportRequestService {
     }
 
     public SupportRequest updateSupportRequest(SupportRequest supportRequest) {
+        if (supportRequest == null ||
+                supportRequest.getTitle() == null ||
+                supportRequest.getTitle().isBlank() ||
+                supportRequest.getPriority() == null ||
+                !(List.of("HIGH", "CRITICAL", "MEDIUM", "LOW")
+                        .contains(supportRequest.getPriority().toUpperCase())) ||
+                (supportRequest.getSupportRequestId() == null ||
+                        supportRequest.getSupportRequestId() <= 0)) {
+            throw new InvalidInputException();
+        }
         SupportRequest existingRequest =
                 getRequestById(supportRequest.getSupportRequestId());
         if (!existingRequest.isOpenStatus()) {
             throw new CannotAlterClosedRequestException();
         }
-        supportRequest.setSlaDeadline(existingRequest.getSlaDeadline());
-        supportRequest.setSupportRequestId(existingRequest.getSupportRequestId());
-        return supportRequestRepository.save(supportRequest);
+        List<Agent> availableAgents = agentService.getAllAvailableAgents();
+        List<Long> idsOfAvailableAgents = availableAgents.stream().map((agent) -> (agent.getAgentId())).toList();
+        if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
+            supportRequest.setSlaDeadline(existingRequest.getSlaDeadline());
+            supportRequest.setSupportRequestId(existingRequest.getSupportRequestId());
+            return supportRequestRepository.save(supportRequest);
+        }
+        else {
+            throw new UnavailableAgentException(supportRequest.getAgentId());
+        }
     }
 }
 
