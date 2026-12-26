@@ -16,8 +16,7 @@ public class InMemoryAgentRepository implements AgentRepository {
         save(new Agent(null, "Suresh", "suresh@company.com", true));
         save(new Agent(null, "Mahesh", "mahesh@company.com", false));
         save(new Agent(null, "Naresh", "naresh@company.com", true));
-        save(new Agent(null, "Vinod", "vinod@company.com", false));
-
+        save(new Agent(null, "Prakash", "prakash@company.com", false));
     }
 
     @Override
