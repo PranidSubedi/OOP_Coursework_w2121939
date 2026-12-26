@@ -92,7 +92,7 @@ public class SupportRequestController {
     }
 
     @Operation (summary = "Get all the noted associated with the request of any given id")
-    @GetMapping("/notes/{id}")
+    @GetMapping("{id}/notes")
     public List<Note> getNotes (@PathVariable Long id){
         return supportRequestService.getNotesOfSpecificRequest(id);
     }

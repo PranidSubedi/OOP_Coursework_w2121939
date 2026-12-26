@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 
 @Component
-@Primary
 public class VariantSLA implements SLARule{
     @Override
     public LocalDateTime calculateDeadline(String priority) {
