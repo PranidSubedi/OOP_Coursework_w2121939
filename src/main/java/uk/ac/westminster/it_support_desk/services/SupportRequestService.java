@@ -1,10 +1,7 @@
 package uk.ac.westminster.it_support_desk.services;
 
 import org.springframework.stereotype.Service;
-import uk.ac.westminster.it_support_desk.exceptions.CannotAlterClosedRequestException;
-import uk.ac.westminster.it_support_desk.exceptions.InvalidInputException;
-import uk.ac.westminster.it_support_desk.exceptions.RequestNotFoundException;
-import uk.ac.westminster.it_support_desk.exceptions.UnavailableAgentException;
+import uk.ac.westminster.it_support_desk.exceptions.*;
 import uk.ac.westminster.it_support_desk.models.Agent;
 import uk.ac.westminster.it_support_desk.models.Note;
 import uk.ac.westminster.it_support_desk.models.SupportRequest;
@@ -30,6 +27,7 @@ public class SupportRequestService {
 
     //Business Logic 1: Closed Request cannot be changed or reassigned
     //Business Logic 2: Unavailable agent cannot be assigned
+    //Personal Extension Business Rule: One customer cannot have more than three open requests.
     public List<SupportRequest> getAllRequests() {
         return supportRequestRepository.findAll();
     }
@@ -49,6 +47,7 @@ public class SupportRequestService {
     }
 
     public SupportRequest addSupportRequest(SupportRequest supportRequest) {
+        //Input Validation
         if (supportRequest == null ||
                 supportRequest.getTitle() == null ||
                 supportRequest.getTitle().isBlank() ||
@@ -59,14 +58,24 @@ public class SupportRequestService {
                         supportRequest.getSupportRequestId() <= 0)) {
             throw new InvalidInputException();
         }
+
+        // Checking if agents are available or not (BR-2)
         List<Agent> availableAgents = agentService.getAllAvailableAgents();
         List<Long> idsOfAvailableAgents = availableAgents.stream().map((agent) -> (agent.getAgentId())).toList();
         if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
-            LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
-            supportRequest.setSlaDeadline(deadline);
-            return supportRequestRepository.save(supportRequest);
-        }
-        else {
+
+            //Checking if customer has three or less than three requests (Personal Extension Request)
+            List<SupportRequest> listOfOpenRequestsOfThisCustomer = getAllOpenRequests().stream()
+                    .filter((supportRequest1) -> (supportRequest1.getCustomerID().equals(supportRequest.getCustomerID())))
+                    .toList();
+            if (listOfOpenRequestsOfThisCustomer.size() < 3) {
+                LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
+                supportRequest.setSlaDeadline(deadline);
+                return supportRequestRepository.save(supportRequest);
+            } else {
+                throw new CannotHaveMoreThanThreeRequestsException(supportRequest.getCustomerID());
+            }
+        } else {
             throw new UnavailableAgentException(supportRequest.getAgentId());
         }
     }
@@ -88,6 +97,7 @@ public class SupportRequestService {
     }
 
     public SupportRequest updateSupportRequest(SupportRequest supportRequest) {
+        //Input Validation
         if (supportRequest == null ||
                 supportRequest.getTitle() == null ||
                 supportRequest.getTitle().isBlank() ||
@@ -98,37 +108,50 @@ public class SupportRequestService {
                         supportRequest.getSupportRequestId() <= 0)) {
             throw new InvalidInputException();
         }
-        //Checking if the request is open or not
+        //Checking if the request is open or not (BR-1)
         SupportRequest existingRequest =
                 getRequestById(supportRequest.getSupportRequestId());
-        if (!existingRequest.isOpenStatus()) {
+
+        if (!existingRequest.isOpenStatus()){
             throw new CannotAlterClosedRequestException();
         }
 
-        //Checking if the agent mentioned is available or not
+        //Checking if customer with 3 requests are being assigned new requests using update function (Personal Extension Rule)
+        List<SupportRequest> listOfOpenRequestsOfThisCustomer =
+                getAllOpenRequests().stream()
+                        .filter(request ->
+                                request.getCustomerID().equals(supportRequest.getCustomerID()))
+                        .filter(request ->
+                                !request.getSupportRequestId().equals(
+                                        supportRequest.getSupportRequestId()))
+                        .toList();
+
+        if (supportRequest.isOpenStatus() && //If the inputted customer is closed, aka the request is being closed, it will allow it.
+                listOfOpenRequestsOfThisCustomer.size() >= 3) {
+            throw new CannotHaveMoreThanThreeRequestsException(supportRequest.getCustomerID());
+        }
+
+        //Checking if the agent mentioned is available or not (BR-2)
         List<Agent> availableAgents = agentService.getAllAvailableAgents();
         List<Long> idsOfAvailableAgents = availableAgents.stream().map((agent) -> (agent.getAgentId())).toList();
         if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
             supportRequest.setSupportRequestId(existingRequest.getSupportRequestId());
 
             if (supportRequest.getPriority().equals(existingRequest.getPriority())) {
-            //Not allowing to alter deadline just for a simple update
+                //Not allowing to alter deadline just for a simple update
                 supportRequest.setSlaDeadline(existingRequest.getSlaDeadline());
-            }
-            else {
-            //If priority is changed then deadline should be recalculated.
+            } else {
+                //If priority is changed then deadline should be recalculated.
                 LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
                 supportRequest.setSlaDeadline(deadline);
             }
-
             return supportRequestRepository.save(supportRequest);
-        }
-        else {
+        } else {
             throw new UnavailableAgentException(supportRequest.getAgentId());
         }
     }
 
-    public List<Note> getNotesOfSpecificRequest (Long id){
+    public List<Note> getNotesOfSpecificRequest(Long id) {
         SupportRequest specificRequest = getRequestById(id);
         return specificRequest.getNotes();
     }
