@@ -108,5 +108,6 @@ public abstract class SupportRequest {
         notes.add(note);
     }
 
+    public abstract String getEstimatedSlaDeadline();
 
 }

@@ -86,7 +86,7 @@ public class SupportRequestController {
     }
 
     @Operation (summary = "Update an existing change request")
-    @PutMapping ("/change")
+    @PutMapping ("/update")
     public SupportRequest updateChangeRequest (@RequestBody ChangeRequest request){
         return (supportRequestService.updateSupportRequest(request));
     }
@@ -95,5 +95,24 @@ public class SupportRequestController {
     @GetMapping("{id}/notes")
     public List<Note> getNotes (@PathVariable Long id){
         return supportRequestService.getNotesOfSpecificRequest(id);
+    }
+
+
+    @Operation (summary = "Get estimated Deadline for an Incident")
+    @GetMapping("estimated/incident")
+    public String getEstimateSLADeadlineForIncident (){
+        return supportRequestService.getEstimateSlaDeadline(new Incident());
+    }
+
+    @Operation (summary = "Get estimated Deadline for a Service Request")
+    @GetMapping("estimated/service")
+    public String getEstimateSLADeadlineForServiceRequest (){
+        return supportRequestService.getEstimateSlaDeadline(new ServiceRequest());
+    }
+
+    @Operation (summary = "Get estimated Deadline for an Incident")
+    @GetMapping("estimated/changeRequest")
+    public String getEstimateSLADeadlineForChangeRequest (){
+        return supportRequestService.getEstimateSlaDeadline(new ChangeRequest());
     }
 }

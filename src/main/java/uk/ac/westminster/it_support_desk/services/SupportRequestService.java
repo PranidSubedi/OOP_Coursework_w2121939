@@ -155,6 +155,10 @@ public class SupportRequestService {
         SupportRequest specificRequest = getRequestById(id);
         return specificRequest.getNotes();
     }
+
+    public String getEstimateSlaDeadline (SupportRequest supportRequest){
+         return supportRequest.getEstimatedSlaDeadline();
+    }
 }
 
 

@@ -57,7 +57,7 @@ public class AgentController {
     }
 
     @Operation (summary = "Update an existing agent")
-    @PutMapping ("/change")
+    @PutMapping ("/update")
     public Agent updateAgent (@RequestBody Agent agent){
         return agentService.updateAgent(agent);
     }

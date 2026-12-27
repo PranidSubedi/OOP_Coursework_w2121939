@@ -2,7 +2,7 @@ package uk.ac.westminster.it_support_desk.models;
 
 import java.time.LocalDateTime;
 
-public class Incident extends SupportRequest{
+public class Incident extends SupportRequest {
 
     private String affectedSystem;
     private int noOfAffectedUsers;
@@ -25,7 +25,8 @@ public class Incident extends SupportRequest{
         this.impactType = impactType;
     }
 
-    public Incident() {}
+    public Incident() {
+    }
 
     public String getAffectedSystem() {
         return affectedSystem;
@@ -49,5 +50,11 @@ public class Incident extends SupportRequest{
 
     public void setImpactType(String impactType) {
         this.impactType = impactType;
+    }
+
+    @Override
+    public String getEstimatedSlaDeadline() {
+        return "Assuming the priority of an incident is CRITICAL. The SLA deadline will be approximately : " +
+                LocalDateTime.now().plusHours(2);
     }
 }

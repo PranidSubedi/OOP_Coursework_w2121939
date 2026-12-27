@@ -28,4 +28,10 @@ public class ServiceRequest extends SupportRequest{
     public void setServiceType(String serviceType) {
         this.serviceType = serviceType;
     }
+
+    @Override
+    public String getEstimatedSlaDeadline() {
+        return "Assuming the priority of an incident is MEDIUM. The SLA deadline will be approximately : " +
+                LocalDateTime.now().plusHours(12);
+    }
 }

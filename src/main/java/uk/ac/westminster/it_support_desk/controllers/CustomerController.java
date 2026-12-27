@@ -51,7 +51,7 @@ public class CustomerController {
     }
 
     @Operation (summary = "Update an existing customer")
-    @PutMapping ("/change")
+    @PutMapping ("/update")
     public Customer updateCustomer (@RequestBody Customer customer){
         return customerService.updateCustomer(customer);
     }

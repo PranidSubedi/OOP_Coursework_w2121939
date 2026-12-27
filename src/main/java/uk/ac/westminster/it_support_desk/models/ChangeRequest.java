@@ -39,4 +39,10 @@ public class ChangeRequest extends SupportRequest{
     public void setChangedFrom(String changedFrom) {
         this.changedFrom = changedFrom;
     }
+
+    @Override
+    public String getEstimatedSlaDeadline() {
+        return "Assuming the priority of an incident is LOW. The SLA deadline will be approximately : " +
+                LocalDateTime.now().plusHours(24);
+    }
 }
