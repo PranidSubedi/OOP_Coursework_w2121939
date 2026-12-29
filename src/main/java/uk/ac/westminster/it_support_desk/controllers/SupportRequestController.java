@@ -110,7 +110,7 @@ public class SupportRequestController {
         return supportRequestService.getEstimateSlaDeadline(new ServiceRequest());
     }
 
-    @Operation (summary = "Get estimated Deadline for an Incident")
+    @Operation (summary = "Get estimated Deadline for an Change Request")
     @GetMapping("estimated/changeRequest")
     public String getEstimateSLADeadlineForChangeRequest (){
         return supportRequestService.getEstimateSlaDeadline(new ChangeRequest());

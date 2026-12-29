@@ -49,4 +49,11 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse(ex.getMessage(), 404));
     }
+
+    @ExceptionHandler(CannotHaveMoreThanThreeRequestsException.class)
+    public ResponseEntity<ErrorResponse> handleCannotHaveMoreThanThree (CannotHaveMoreThanThreeRequestsException ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(ex.getMessage(), 409));
+    }
 }
