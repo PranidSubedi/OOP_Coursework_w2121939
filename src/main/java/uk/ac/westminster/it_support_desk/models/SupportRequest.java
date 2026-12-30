@@ -41,7 +41,11 @@ public abstract class SupportRequest {
     }
 
     public void setSupportRequestId(Long supportRequestId) {
-        this.supportRequestId = supportRequestId;
+       if (supportRequestId == null || supportRequestId >= 0){
+        this.supportRequestId = supportRequestId;}
+       else {
+           throw new IllegalArgumentException("Negative id is not allowed");
+       }
     }
 
     public boolean isOpenStatus() {
@@ -81,7 +85,11 @@ public abstract class SupportRequest {
     }
 
     public void setCustomerID(Long customerID) {
-        this.customerID = customerID;
+        if (customerID == null || customerID >= 0){
+            this.customerID = customerID;}
+        else {
+            throw new IllegalArgumentException("Negative id is not allowed");
+        }
     }
 
     public Long getAgentId() {
@@ -89,7 +97,11 @@ public abstract class SupportRequest {
     }
 
     public void setAgentId(Long agentId) {
-        this.agentId = agentId;
+        if (agentId == null || agentId >= 0){
+            this.agentId = agentId;}
+        else {
+            throw new IllegalArgumentException("Negative id is not allowed");
+        }
     }
 
     public String getPriority() {
@@ -97,7 +109,11 @@ public abstract class SupportRequest {
     }
 
     public void setPriority(String priority) {
-        this.priority = priority;
+        if (priority != null && List.of("HIGH", "CRITICAL", "MEDIUM", "LOW").contains(priority.toUpperCase())){
+        this.priority = priority;}
+        else{
+            throw new IllegalArgumentException("Priority can only be HIGH, CRITICAL, MEDIUM, LOW");
+        }
     }
 
     public List<Note> getNotes() {

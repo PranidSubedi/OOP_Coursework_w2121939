@@ -104,7 +104,9 @@ class SupportRequestServiceTest {
     void shouldNotAssignUnavailableAgents() {
         when(agentService.getAllAvailableAgents())
                 .thenReturn(List.of(agent1));
+
         assertThrows(UnavailableAgentException.class, ()->supportRequestService.addSupportRequest(testIncident2));
+
         verify(supportRequestRepository, never()).save(any());
     }
 
@@ -119,6 +121,7 @@ class SupportRequestServiceTest {
                 .thenReturn(List.of(agent2));
         when(slaRule.calculateDeadline("HIGH"))
                 .thenReturn(LocalDateTime.now().plusHours(4));
+
         assertEquals(LocalDateTime.now().plusHours(4).truncatedTo(ChronoUnit.SECONDS),
                 supportRequestService.addSupportRequest(testIncident3).getSlaDeadline().truncatedTo(ChronoUnit.SECONDS));
         //Found the Chronounit seconds function in Stack overflow. Dates were not matching because of difference in milliseconds and no margin for datetime.
@@ -131,7 +134,9 @@ class SupportRequestServiceTest {
                 .thenReturn(List.of(testIncident1, serviceRequest1, changeRequest1));
         when(agentService.getAllAvailableAgents())
                 .thenReturn(List.of(agent2));
+
         assertThrows(CannotHaveMoreThanThreeRequestsException.class, () -> supportRequestService.addSupportRequest(testIncident2));
+
         verify(supportRequestRepository, never()).save(any());
     }
 
@@ -139,7 +144,9 @@ class SupportRequestServiceTest {
     void shouldNotUpdateSupportRequestWhenClosed() {
         when(supportRequestRepository.findById(1L))
                 .thenReturn(Optional.of(incident1));
+
         assertThrows(CannotAlterClosedRequestException.class, () -> supportRequestService.updateSupportRequest(testIncident2));
+
         verify(supportRequestRepository, never()).save(any());
     }
 }

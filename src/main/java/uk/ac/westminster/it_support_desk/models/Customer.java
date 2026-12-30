@@ -19,7 +19,11 @@ public class Customer {
     }
 
     public void setCustomerId(Long customerId) {
-        this.customerId = customerId;
+        if (customerId == null || customerId >= 0){
+            this.customerId = customerId;}
+        else {
+            throw new IllegalArgumentException("Negative id is not allowed");
+        }
     }
 
     public String getCustomerName() {

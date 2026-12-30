@@ -20,7 +20,12 @@ public class Agent {
     }
 
     public void setAgentId(Long agentId) {
-        this.agentId = agentId;
+
+        if (agentId == null || agentId >= 0){
+            this.agentId = agentId;}
+        else {
+            throw new IllegalArgumentException("Negative id is not allowed");
+        }
     }
 
     public String getAgentName() {
