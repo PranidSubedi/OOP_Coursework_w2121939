@@ -10,7 +10,7 @@ import java.util.*;
 public class InMemorySupportRequestRepository implements SupportRequestRepository {
 
     private final Map<Long, SupportRequest> supportRequestStore = new HashMap<>();
-    private long nextId = 1L;
+    private Long nextId = 1L;
 
     public InMemorySupportRequestRepository() {
 

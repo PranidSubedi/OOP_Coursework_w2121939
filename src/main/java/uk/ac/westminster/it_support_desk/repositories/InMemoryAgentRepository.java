@@ -9,7 +9,7 @@ import java.util.*;
 public class InMemoryAgentRepository implements AgentRepository {
 
     private final Map<Long, Agent> agentStore = new HashMap<>();
-    private long nextId = 1L;
+    private Long nextId = 1L;
 
     public InMemoryAgentRepository() {
         save(new Agent(null, "Ramesh", "ramesh@company.com", true));
