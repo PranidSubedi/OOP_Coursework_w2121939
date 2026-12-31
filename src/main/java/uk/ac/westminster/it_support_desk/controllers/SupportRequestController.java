@@ -115,4 +115,14 @@ public class SupportRequestController {
     public String getEstimateSLADeadlineForChangeRequest (){
         return supportRequestService.getEstimateSlaDeadline(new ChangeRequest());
     }
+
+    @GetMapping("/customer/{customerId}/can-make-request")
+    @Operation(summary = "Check whether a customer can make another support request")
+    public String canCustomerMakeAnotherRequest(
+            @PathVariable Long customerId,
+            @RequestParam Long supportRequestId) {
+
+        return supportRequestService.canThisCustomerMakeARequestOfThisId(
+                customerId, supportRequestId);
+    }
 }

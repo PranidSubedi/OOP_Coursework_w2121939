@@ -33,6 +33,8 @@ class SupportRequestServiceTest {
     private AgentService agentService;
     @Mock
     private SLARule slaRule;
+    @Mock
+    private PersonalExtensionRule personalExtensionRule;
 
     @InjectMocks
     private SupportRequestService supportRequestService;
@@ -121,6 +123,8 @@ class SupportRequestServiceTest {
                 .thenReturn(List.of(agent2));
         when(slaRule.calculateDeadline("HIGH"))
                 .thenReturn(LocalDateTime.now().plusHours(4));
+        when(personalExtensionRule.hasThreeOpenRequests(any(), any(), any()))
+                .thenReturn(false);
 
         assertEquals(LocalDateTime.now().plusHours(4).truncatedTo(ChronoUnit.SECONDS),
                 supportRequestService.addSupportRequest(testIncident3).getSlaDeadline().truncatedTo(ChronoUnit.SECONDS));
@@ -134,6 +138,8 @@ class SupportRequestServiceTest {
                 .thenReturn(List.of(testIncident1, serviceRequest1, changeRequest1));
         when(agentService.getAllAvailableAgents())
                 .thenReturn(List.of(agent2));
+        when(personalExtensionRule.hasThreeOpenRequests(any(), any(), any()))
+                .thenReturn(true);
 
         assertThrows(CannotHaveMoreThanThreeRequestsException.class, () -> supportRequestService.addSupportRequest(testIncident2));
 
@@ -149,4 +155,5 @@ class SupportRequestServiceTest {
 
         verify(supportRequestRepository, never()).save(any());
     }
+
 }

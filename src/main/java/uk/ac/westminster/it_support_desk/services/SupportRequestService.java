@@ -16,13 +16,16 @@ public class SupportRequestService {
     private final SupportRequestRepository supportRequestRepository;
     private final SLARule slaRule;
     private final AgentService agentService;
+    private final PersonalExtensionRule personalExtensionRule;
 
     public SupportRequestService(SupportRequestRepository supportRequestRepository,
                                  SLARule slaRule,
-                                 AgentService agentService) {
+                                 AgentService agentService,
+                                 PersonalExtensionRule personalExtensionRule) {
         this.supportRequestRepository = supportRequestRepository;
         this.slaRule = slaRule;
         this.agentService = agentService;
+        this.personalExtensionRule = personalExtensionRule;
     }
 
     //Business Logic 1: Closed Request cannot be changed or reassigned
@@ -65,10 +68,10 @@ public class SupportRequestService {
         if (idsOfAvailableAgents.contains(supportRequest.getAgentId())) {
 
             //Checking if customer has three or less than three requests (Personal Extension Request)
-            List<SupportRequest> listOfOpenRequestsOfThisCustomer = getAllOpenRequests().stream()
-                    .filter((supportRequest1) -> (supportRequest1.getCustomerID().equals(supportRequest.getCustomerID())))
-                    .toList();
-            if (listOfOpenRequestsOfThisCustomer.size() < 3) {
+            boolean hasThreeOpenRequest = personalExtensionRule.hasThreeOpenRequests(getAllOpenRequests(),
+                    supportRequest.getCustomerID(),
+                    supportRequest.getSupportRequestId());
+            if (!hasThreeOpenRequest) {
                 LocalDateTime deadline = slaRule.calculateDeadline(supportRequest.getPriority());
                 supportRequest.setSlaDeadline(deadline);
                 return supportRequestRepository.save(supportRequest);
@@ -117,17 +120,12 @@ public class SupportRequestService {
         }
 
         //Checking if customer with 3 requests are being assigned new requests using update function (Personal Extension Rule)
-        List<SupportRequest> listOfOpenRequestsOfThisCustomer =
-                getAllOpenRequests().stream()
-                        .filter(request ->
-                                request.getCustomerID().equals(supportRequest.getCustomerID()))
-                        .filter(request ->
-                                !request.getSupportRequestId().equals(
-                                        supportRequest.getSupportRequestId()))
-                        .toList();
 
+        boolean hasThreeOpenRequest = personalExtensionRule.hasThreeOpenRequests(getAllOpenRequests(),
+                supportRequest.getCustomerID(),
+                supportRequest.getSupportRequestId());
         if (supportRequest.isOpenStatus() && //If the inputted customer is closed, aka the request is being closed, it will allow it.
-                listOfOpenRequestsOfThisCustomer.size() >= 3) {
+                hasThreeOpenRequest) {
             throw new CannotHaveMoreThanThreeRequestsException(supportRequest.getCustomerID());
         }
 
@@ -158,6 +156,18 @@ public class SupportRequestService {
 
     public String getEstimateSlaDeadline (SupportRequest supportRequest){
          return supportRequest.getEstimatedSlaDeadline();
+    }
+
+    public String canThisCustomerMakeARequestOfThisId (Long customerId, Long supportRequestId){
+        if (customerId == null || customerId <= 0) {
+            throw new InvalidInputException();
+        }
+        if (personalExtensionRule.hasThreeOpenRequests(getAllOpenRequests(), customerId, supportRequestId)){
+            return "No. This user cannot make another request";
+        }
+        else {
+            return "Yes. This user can make another request";
+        }
     }
 }
 
