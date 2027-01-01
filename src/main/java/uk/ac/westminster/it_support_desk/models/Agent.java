@@ -13,7 +13,8 @@ public class Agent {
         this.availabilityStatus = availabilityStatus;
     }
 
-    public Agent() {}
+    public Agent() {
+    }
 
     public Long getAgentId() {
         return agentId;
@@ -21,9 +22,9 @@ public class Agent {
 
     public void setAgentId(Long agentId) {
 
-        if (agentId == null || agentId >= 0){
-            this.agentId = agentId;}
-        else {
+        if (agentId == null || agentId >= 0) {
+            this.agentId = agentId;
+        } else {
             throw new IllegalArgumentException("Negative id is not allowed");
         }
     }
@@ -50,5 +51,27 @@ public class Agent {
 
     public void setAvailabilityStatus(boolean availabilityStatus) {
         this.availabilityStatus = availabilityStatus;
+    }
+
+    /*
+        public Agent(Long agentId, String agentName, String email, boolean availabilityStatus) {
+        this.agentId = agentId;
+        this.agentName = agentName;
+        this.email = email;
+        this.availabilityStatus = availabilityStatus;
+    }
+     */
+    public String getSummary() {
+        if (isAvailabilityStatus()) {
+            return "Agent Id: " + getAgentId()
+                    + ", Agent Name: " + getAgentName()
+                    + ", Email: " + getEmail()
+                    + ", IsAvailable: Yes ";
+        } else {
+            return "Agent Id: " + getAgentId()
+                    + ", Agent Name: " + getAgentName()
+                    + ", Email: " + getEmail()
+                    + ", IsAvailable: No ";
+        }
     }
 }

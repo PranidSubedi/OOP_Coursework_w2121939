@@ -6,6 +6,7 @@ import uk.ac.westminster.it_support_desk.exceptions.InvalidInputException;
 import uk.ac.westminster.it_support_desk.models.Agent;
 import uk.ac.westminster.it_support_desk.repositories.AgentRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -67,5 +68,14 @@ public class AgentService {
         }
         getAgentById(agent.getAgentId());
         return addAgent(agent);
+    }
+
+    public List <String> getSummaries (){
+        List<String> allSummaries = new ArrayList<>();
+
+        getAllAgents().stream()
+                .forEach((agent) -> allSummaries.add(agent.getSummary()));
+
+        return allSummaries;
     }
 }

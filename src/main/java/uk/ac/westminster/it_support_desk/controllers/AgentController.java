@@ -62,5 +62,11 @@ public class AgentController {
         return agentService.updateAgent(agent);
     }
 
+    @Operation (summary = "Get summaries of all agents")
+    @GetMapping ("/summaries")
+    public List <String> getSummaries (){
+        return agentService.getSummaries();
+    }
+
 
 }
