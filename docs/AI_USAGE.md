@@ -144,7 +144,7 @@ Generated:	A detailed (positive) review of my code, with one glaring issue
 Used 	:	Fixed the suggestion CustomerService was not injected into
 CustomerController
 
-Changed	:	None of the minor suggestions were used
+Changed	:	None of the minor suggestions were used. Minor suggestions like adding path variable to differentiate PUT and POST requests.
 
 Commit 	:	f7e62b8, 4e6b146, 58931aa
 ___________________________________________________________________________________________
